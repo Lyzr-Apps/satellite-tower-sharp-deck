@@ -1,0 +1,191 @@
+{
+  "workflow_name": "Satellite Tower Placement Intelligence Platform",
+  "workflow_description": "Multi-agent geospatial analysis system for optimal telecom tower placement using satellite imagery",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Satellite Imagery Input",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 300}
+    },
+    {
+      "id": "geospatial_coordinator",
+      "type": "Agent",
+      "label": "Geospatial Analysis Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "6983b2419a8230dc119b4377",
+      "agent_type": "manager",
+      "position": {"x": 400, "y": 300}
+    },
+    {
+      "id": "population_density",
+      "type": "Agent",
+      "label": "Population Density Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6983b1998ffbdb2037fe9c59",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 100}
+    },
+    {
+      "id": "terrain_analysis",
+      "type": "Agent",
+      "label": "Terrain Analysis Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6983b1b6d5b1e001de06ca72",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 220}
+    },
+    {
+      "id": "infrastructure_detection",
+      "type": "Agent",
+      "label": "Infrastructure Detection Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6983b1d857b17b7643492702",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 340}
+    },
+    {
+      "id": "compliance_checker",
+      "type": "Agent",
+      "label": "Compliance Checker Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6983b1f88ffbdb2037fe9c5f",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 460}
+    },
+    {
+      "id": "cost_benefit_analyst",
+      "type": "Agent",
+      "label": "Cost-Benefit Analyst Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6983b218ffc06c45637e5a4c",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 580}
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Tower Placement Recommendations",
+      "nodeCategory": "end",
+      "position": {"x": 1000, "y": 300}
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "geospatial_coordinator"
+    },
+    {
+      "source": "geospatial_coordinator",
+      "target": "population_density"
+    },
+    {
+      "source": "geospatial_coordinator",
+      "target": "terrain_analysis"
+    },
+    {
+      "source": "geospatial_coordinator",
+      "target": "infrastructure_detection"
+    },
+    {
+      "source": "geospatial_coordinator",
+      "target": "compliance_checker"
+    },
+    {
+      "source": "geospatial_coordinator",
+      "target": "cost_benefit_analyst"
+    },
+    {
+      "source": "population_density",
+      "target": "output_node"
+    },
+    {
+      "source": "terrain_analysis",
+      "target": "output_node"
+    },
+    {
+      "source": "infrastructure_detection",
+      "target": "output_node"
+    },
+    {
+      "source": "compliance_checker",
+      "target": "output_node"
+    },
+    {
+      "source": "cost_benefit_analyst",
+      "target": "output_node"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "6983b2419a8230dc119b4377",
+      "name": "Geospatial Analysis Coordinator",
+      "type": "manager",
+      "description": "Orchestrates satellite image analysis workflow, routes imagery to specialized agents, and aggregates multi-factor analysis into strategic tower placement recommendations",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "6983b1998ffbdb2037fe9c59",
+        "6983b1b6d5b1e001de06ca72",
+        "6983b1d857b17b7643492702",
+        "6983b1f88ffbdb2037fe9c5f",
+        "6983b218ffc06c45637e5a4c"
+      ]
+    },
+    {
+      "agent_id": "6983b1998ffbdb2037fe9c59",
+      "name": "Population Density Agent",
+      "type": "sub-agent",
+      "description": "Analyzes satellite imagery to identify settlement patterns, urban/rural boundaries, and population concentration zones for coverage optimization",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6983b1b6d5b1e001de06ca72",
+      "name": "Terrain Analysis Agent",
+      "type": "sub-agent",
+      "description": "Evaluates topographical features including elevation, slope, land cover, and terrain accessibility for tower construction feasibility",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6983b1d857b17b7643492702",
+      "name": "Infrastructure Detection Agent",
+      "type": "sub-agent",
+      "description": "Identifies existing telecom towers, power lines, roads, and buildings from imagery to assess co-location opportunities and coverage gaps",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6983b1f88ffbdb2037fe9c5f",
+      "name": "Compliance Checker Agent",
+      "type": "sub-agent",
+      "description": "Cross-references proposed locations against regulatory databases for zoning restrictions, protected areas, aviation corridors, and permit requirements",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6983b218ffc06c45637e5a4c",
+      "name": "Cost-Benefit Analyst Agent",
+      "type": "sub-agent",
+      "description": "Calculates construction costs, coverage potential, ROI projections, and prioritization scores based on aggregated analysis data",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1
+    }
+  ],
+  "created_at": "2026-02-04T00:00:00Z",
+  "status": "complete"
+}

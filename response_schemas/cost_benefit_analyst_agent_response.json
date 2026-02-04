@@ -1,0 +1,227 @@
+{
+  "agent_name": "Cost-Benefit Analyst Agent",
+  "agent_id": "6983b218ffc06c45637e5a4c",
+  "agent_purpose": "calculator",
+  "description": "Calculates construction costs and ROI projections for tower sites",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "construction_costs": [
+        {
+          "location_id": "string",
+          "site_preparation_cost": "number",
+          "tower_construction_cost": "number",
+          "equipment_installation_cost": "number",
+          "power_infrastructure_cost": "number",
+          "road_access_cost": "number",
+          "permit_and_regulatory_cost": "number",
+          "contingency_cost": "number",
+          "total_construction_cost": "number",
+          "currency": "string"
+        }
+      ],
+      "coverage_potential": [
+        {
+          "location_id": "string",
+          "estimated_coverage_radius_km": "number",
+          "estimated_population_covered": "number",
+          "coverage_quality": "string",
+          "coverage_gaps_filled": [
+            "string"
+          ],
+          "overlap_with_existing": "string"
+        }
+      ],
+      "roi_projections": [
+        {
+          "location_id": "string",
+          "projected_monthly_revenue": "number",
+          "projected_annual_revenue": "number",
+          "operating_costs_annual": "number",
+          "payback_period_months": "number",
+          "roi_percentage_3year": "number",
+          "roi_percentage_5year": "number",
+          "npv_5year": "number",
+          "irr_percentage": "number"
+        }
+      ],
+      "prioritization_scores": [
+        {
+          "location_id": "string",
+          "population_coverage_score": "number",
+          "cost_efficiency_score": "number",
+          "construction_feasibility_score": "number",
+          "compliance_score": "number",
+          "strategic_value_score": "number",
+          "overall_priority_score": "number",
+          "priority_rank": "number",
+          "recommendation": "string"
+        }
+      ],
+      "comparative_analysis": {
+        "best_roi_location": "string",
+        "lowest_cost_location": "string",
+        "highest_coverage_location": "string",
+        "most_feasible_location": "string",
+        "recommended_build_sequence": [
+          "string"
+        ]
+      },
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "analysis_complete": "boolean"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "construction_costs": [
+        {
+          "location_id": "LOC001",
+          "site_preparation_cost": 80000,
+          "tower_construction_cost": 210000,
+          "equipment_installation_cost": 95000,
+          "power_infrastructure_cost": 45000,
+          "road_access_cost": 20000,
+          "permit_and_regulatory_cost": 12000,
+          "contingency_cost": 25000,
+          "total_construction_cost": 487000,
+          "currency": "USD"
+        }
+      ],
+      "coverage_potential": [
+        {
+          "location_id": "LOC001",
+          "estimated_coverage_radius_km": 7.5,
+          "estimated_population_covered": 18500,
+          "coverage_quality": "good",
+          "coverage_gaps_filled": [
+            "Gap-A-East",
+            "Gap-B-North"
+          ],
+          "overlap_with_existing": "minimal"
+        }
+      ],
+      "roi_projections": [
+        {
+          "location_id": "LOC001",
+          "projected_monthly_revenue": 43000,
+          "projected_annual_revenue": 516000,
+          "operating_costs_annual": 120000,
+          "payback_period_months": 12,
+          "roi_percentage_3year": 111,
+          "roi_percentage_5year": 186,
+          "npv_5year": 396000,
+          "irr_percentage": 31
+        }
+      ],
+      "prioritization_scores": [
+        {
+          "location_id": "LOC001",
+          "population_coverage_score": 84,
+          "cost_efficiency_score": 78,
+          "construction_feasibility_score": 88,
+          "compliance_score": 91,
+          "strategic_value_score": 83,
+          "overall_priority_score": 85,
+          "priority_rank": 1,
+          "recommendation": "high_priority"
+        }
+      ],
+      "comparative_analysis": {
+        "best_roi_location": "LOC001",
+        "lowest_cost_location": "LOC001",
+        "highest_coverage_location": "LOC001",
+        "most_feasible_location": "LOC001",
+        "recommended_build_sequence": [
+          "LOC001"
+        ]
+      },
+      "summary": "The proposed tower at location LOC001 delivers robust financial and coverage benefits, with a strong ROI, rapid payback period, and high prioritization score. It effectively serves significant population gaps with minimal overlap, making it a highly recommended site for initial rollout."
+    },
+    "metadata": {
+      "agent_name": "Cost-Benefit Analyst Agent",
+      "timestamp": "2024-06-14T10:37:00Z",
+      "analysis_complete": true
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-04T21:01:49.420642",
+  "test_message_used": "Calculate a sample value for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "construction_costs": [
+        {
+          "location_id": "LOC001",
+          "site_preparation_cost": 80000,
+          "tower_construction_cost": 210000,
+          "equipment_installation_cost": 95000,
+          "power_infrastructure_cost": 45000,
+          "road_access_cost": 20000,
+          "permit_and_regulatory_cost": 12000,
+          "contingency_cost": 25000,
+          "total_construction_cost": 487000,
+          "currency": "USD"
+        }
+      ],
+      "coverage_potential": [
+        {
+          "location_id": "LOC001",
+          "estimated_coverage_radius_km": 7.5,
+          "estimated_population_covered": 18500,
+          "coverage_quality": "good",
+          "coverage_gaps_filled": [
+            "Gap-A-East",
+            "Gap-B-North"
+          ],
+          "overlap_with_existing": "minimal"
+        }
+      ],
+      "roi_projections": [
+        {
+          "location_id": "LOC001",
+          "projected_monthly_revenue": 43000,
+          "projected_annual_revenue": 516000,
+          "operating_costs_annual": 120000,
+          "payback_period_months": 12,
+          "roi_percentage_3year": 111,
+          "roi_percentage_5year": 186,
+          "npv_5year": 396000,
+          "irr_percentage": 31
+        }
+      ],
+      "prioritization_scores": [
+        {
+          "location_id": "LOC001",
+          "population_coverage_score": 84,
+          "cost_efficiency_score": 78,
+          "construction_feasibility_score": 88,
+          "compliance_score": 91,
+          "strategic_value_score": 83,
+          "overall_priority_score": 85,
+          "priority_rank": 1,
+          "recommendation": "high_priority"
+        }
+      ],
+      "comparative_analysis": {
+        "best_roi_location": "LOC001",
+        "lowest_cost_location": "LOC001",
+        "highest_coverage_location": "LOC001",
+        "most_feasible_location": "LOC001",
+        "recommended_build_sequence": [
+          "LOC001"
+        ]
+      },
+      "summary": "The proposed tower at location LOC001 delivers robust financial and coverage benefits, with a strong ROI, rapid payback period, and high prioritization score. It effectively serves significant population gaps with minimal overlap, making it a highly recommended site for initial rollout."
+    },
+    "metadata": {
+      "agent_name": "Cost-Benefit Analyst Agent",
+      "timestamp": "2024-06-14T10:37:00Z",
+      "analysis_complete": true
+    }
+  }
+}

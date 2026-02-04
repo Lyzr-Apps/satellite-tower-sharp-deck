@@ -1,0 +1,69 @@
+{
+  "agent_name": "Terrain Analysis Agent",
+  "agent_id": "6983b1b6d5b1e001de06ca72",
+  "test_message": "Analyze terrain features at coordinates 40.7128\u00b0N, 74.0060\u00b0W. Evaluate elevation, slope, land cover, and construction accessibility.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-02-04T20:59:26.948941",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "elevation_data": [
+        {
+          "location_id": "NYC-001",
+          "elevation_meters": 10,
+          "coordinates": {
+            "lat": 40.7128,
+            "lng": -74.006
+          },
+          "suitability_score": 82
+        }
+      ],
+      "slope_analysis": [
+        {
+          "area_id": "NYC-001",
+          "average_slope_degrees": 1.5,
+          "slope_category": "flat",
+          "construction_difficulty": "low"
+        }
+      ],
+      "land_cover_classification": [
+        {
+          "zone_id": "NYC-D1",
+          "cover_type": "urban",
+          "area_km2": 4.5,
+          "accessibility": "easy"
+        }
+      ],
+      "accessibility_assessment": [
+        {
+          "location_id": "NYC-001",
+          "road_access": "direct",
+          "distance_to_road_km": 0.0,
+          "terrain_obstacles": [],
+          "accessibility_score": 95
+        }
+      ],
+      "construction_feasibility": [
+        {
+          "site_id": "NYC-001",
+          "feasibility_rating": "excellent",
+          "key_factors": [
+            "Flat urban terrain",
+            "Direct road access",
+            "Minimal terrain obstacles"
+          ],
+          "estimated_site_prep_cost": "Low \u2013 minimal grading required"
+        }
+      ],
+      "summary": "Terrain at 40.7128\u00b0N, 74.0060\u00b0W is primarily flat, low-elevation urban land with excellent road access and minimal natural obstacles. The site is highly suitable for tower construction with low estimated preparation costs."
+    },
+    "metadata": {
+      "agent_name": "Terrain Analysis Agent",
+      "timestamp": "2024-06-21T13:20:15Z",
+      "analysis_complete": true
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"elevation_data\": [\n      {\n        \"location_id\": \"NYC-001\",\n        \"elevation_meters\": 10,\n        \"coordinates\": { \"lat\": 40.7128, \"lng\": -74.0060 },\n        \"suitability_score\": 82\n      }\n    ],\n    \"slope_analysis\": [\n      {\n        \"area_id\": \"NYC-001\",\n        \"average_slope_degrees\": 1.5,\n        \"slope_category\": \"flat\",\n        \"construction_difficulty\": \"low\"\n      }\n    ],\n    \"land_cover_classification\": [\n      {\n        \"zone_id\": \"NYC-D1\",\n        \"cover_type\": \"urban\",\n        \"area_km2\": 4.5,\n        \"accessibility\": \"easy\"\n      }\n    ],\n    \"accessibility_assessment\": [\n      {\n        \"location_id\": \"NYC-001\",\n        \"road_access\": \"direct\",\n        \"distance_to_road_km\": 0.0,\n        \"terrain_obstacles\": [],\n        \"accessibility_score\": 95\n      }\n    ],\n    \"construction_feasibility\": [\n      {\n        \"site_id\": \"NYC-001\",\n        \"feasibility_rating\": \"excellent\",\n        \"key_factors\": [\n          \"Flat urban terrain\",\n          \"Direct road access\",\n          \"Minimal terrain obstacles\"\n        ],\n        \"estimated_site_prep_cost\": \"Low \u2013 minimal grading required\"\n      }\n    ],\n    \"summary\": \"Terrain at 40.7128\u00b0N, 74.0060\u00b0W is primarily flat, low-elevation urban land with excellent road access and minimal natural obstacles. The site is highly suitable for tower construction with low estimated preparation costs.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Terrain Analysis Agent\",\n    \"timestamp\": \"2024-06-21T13:20:15Z\",\n    \"analysis_complete\": true\n  }\n}"
+}

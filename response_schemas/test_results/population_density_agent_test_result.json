@@ -1,0 +1,110 @@
+{
+  "agent_name": "Population Density Agent",
+  "agent_id": "6983b1998ffbdb2037fe9c59",
+  "test_message": "Analyze population density from satellite imagery at coordinates 40.7128\u00b0N, 74.0060\u00b0W. Identify urban/rural boundaries and settlement patterns.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-02-04T20:59:21.665630",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "settlement_patterns": [
+        {
+          "zone_id": "NYC_U1",
+          "zone_type": "urban",
+          "population_density_level": "high",
+          "estimated_population": 1600000,
+          "area_km2": 30,
+          "coordinates": {
+            "lat": 40.7128,
+            "lng": -74.006
+          }
+        },
+        {
+          "zone_id": "NYC_S1",
+          "zone_type": "suburban",
+          "population_density_level": "medium",
+          "estimated_population": 600000,
+          "area_km2": 40,
+          "coordinates": {
+            "lat": 40.75,
+            "lng": -74.15
+          }
+        },
+        {
+          "zone_id": "NYC_R1",
+          "zone_type": "rural",
+          "population_density_level": "low",
+          "estimated_population": 25000,
+          "area_km2": 70,
+          "coordinates": {
+            "lat": 40.8,
+            "lng": -74.3
+          }
+        }
+      ],
+      "urban_rural_boundaries": [
+        {
+          "boundary_id": "B_NYC_URB_EDGE",
+          "boundary_type": "urban_edge",
+          "coordinates_path": [
+            {
+              "lat": 40.725,
+              "lng": -73.95
+            },
+            {
+              "lat": 40.785,
+              "lng": -73.98
+            },
+            {
+              "lat": 40.82,
+              "lng": -74.05
+            },
+            {
+              "lat": 40.78,
+              "lng": -74.11
+            }
+          ]
+        },
+        {
+          "boundary_id": "B_NYC_SUB_TRANS",
+          "boundary_type": "suburban_transition",
+          "coordinates_path": [
+            {
+              "lat": 40.77,
+              "lng": -74.2
+            },
+            {
+              "lat": 40.83,
+              "lng": -74.25
+            },
+            {
+              "lat": 40.88,
+              "lng": -74.32
+            }
+          ]
+        }
+      ],
+      "coverage_priority_zones": [
+        {
+          "zone_id": "NYC_U1",
+          "priority_score": 100,
+          "reason": "High population density urban core with significant settlement clustering."
+        },
+        {
+          "zone_id": "NYC_S1",
+          "priority_score": 70,
+          "reason": "Medium-density suburban belt with moderate population concentration."
+        }
+      ],
+      "summary": "The analyzed area at 40.7128\u00b0N, 74.0060\u00b0W exhibits dense urban settlement patterns in the core area, transitioning to suburban and then rural zones outward. Clear urban edges and suburban transitions are identified, with the highest coverage priority in the urban core due to high population density."
+    },
+    "metadata": {
+      "agent_name": "Population Density Agent",
+      "timestamp": "2024-06-13T19:02:04Z",
+      "image_analyzed": true
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"settlement_patterns\": [\n      {\n        \"zone_id\": \"NYC_U1\",\n        \"zone_type\": \"urban\",\n        \"population_density_level\": \"high\",\n        \"estimated_population\": 1600000,\n        \"area_km2\": 30,\n        \"coordinates\": {\"lat\": 40.7128, \"lng\": -74.0060}\n      },\n      {\n        \"zone_id\": \"NYC_S1\",\n        \"zone_type\": \"suburban\",\n        \"population_density_level\": \"medium\",\n        \"estimated_population\": 600000,\n        \"area_km2\": 40,\n        \"coordinates\": {\"lat\": 40.7500, \"lng\": -74.1500}\n      },\n      {\n        \"zone_id\": \"NYC_R1\",\n        \"zone_type\": \"rural\",\n        \"population_density_level\": \"low\",\n        \"estimated_population\": 25000,\n        \"area_km2\": 70,\n        \"coordinates\": {\"lat\": 40.8000, \"lng\": -74.3000}\n      }\n    ],\n    \"urban_rural_boundaries\": [\n      {\n        \"boundary_id\": \"B_NYC_URB_EDGE\",\n        \"boundary_type\": \"urban_edge\",\n        \"coordinates_path\": [\n          {\"lat\": 40.7250, \"lng\": -73.9500},\n          {\"lat\": 40.7850, \"lng\": -73.9800},\n          {\"lat\": 40.8200, \"lng\": -74.0500},\n          {\"lat\": 40.7800, \"lng\": -74.1100}\n        ]\n      },\n      {\n        \"boundary_id\": \"B_NYC_SUB_TRANS\",\n        \"boundary_type\": \"suburban_transition\",\n        \"coordinates_path\": [\n          {\"lat\": 40.7700, \"lng\": -74.2000},\n          {\"lat\": 40.8300, \"lng\": -74.2500},\n          {\"lat\": 40.8800, \"lng\": -74.3200}\n        ]\n      }\n    ],\n    \"coverage_priority_zones\": [\n      {\n        \"zone_id\": \"NYC_U1\",\n        \"priority_score\": 100,\n        \"reason\": \"High population density urban core with significant settlement clustering.\"\n      },\n      {\n        \"zone_id\": \"NYC_S1\",\n        \"priority_score\": 70,\n        \"reason\": \"Medium-density suburban belt with moderate population concentration.\"\n      }\n    ],\n    \"summary\": \"The analyzed area at 40.7128\u00b0N, 74.0060\u00b0W exhibits dense urban settlement patterns in the core area, transitioning to suburban and then rural zones outward. Clear urban edges and suburban transitions are identified, with the highest coverage priority in the urban core due to high population density.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Population Density Agent\",\n    \"timestamp\": \"2024-06-13T19:02:04Z\",\n    \"image_analyzed\": true\n  }\n}"
+}

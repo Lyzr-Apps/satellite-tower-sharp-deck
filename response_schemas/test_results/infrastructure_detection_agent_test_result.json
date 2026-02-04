@@ -1,0 +1,154 @@
+{
+  "agent_name": "Infrastructure Detection Agent",
+  "agent_id": "6983b1d857b17b7643492702",
+  "test_message": "Detect existing infrastructure at coordinates 40.7128\u00b0N, 74.0060\u00b0W. Identify telecom towers, power lines, roads, and buildings.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-02-04T20:59:37.981686",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "telecom_towers": [
+        {
+          "tower_id": "NYC_TWR_001",
+          "tower_type": "cellular",
+          "coordinates": {
+            "lat": 40.7152,
+            "lng": -74.0091
+          },
+          "estimated_height_meters": 55,
+          "co_location_potential": "high",
+          "distance_to_proposed_site_km": 0.4
+        },
+        {
+          "tower_id": "NYC_TWR_002",
+          "tower_type": "microwave",
+          "coordinates": {
+            "lat": 40.7105,
+            "lng": -74.0048
+          },
+          "estimated_height_meters": 35,
+          "co_location_potential": "medium",
+          "distance_to_proposed_site_km": 0.28
+        }
+      ],
+      "power_lines": [
+        {
+          "line_id": "NYC_PWR_001",
+          "voltage_category": "high",
+          "line_path": [
+            {
+              "lat": 40.7137,
+              "lng": -74.0083
+            },
+            {
+              "lat": 40.7148,
+              "lng": -74.005
+            }
+          ],
+          "proximity_to_sites": [
+            {
+              "site_id": "NYC_TWR_001",
+              "distance_km": 0.15
+            },
+            {
+              "site_id": "NYC_TWR_002",
+              "distance_km": 0.25
+            }
+          ]
+        }
+      ],
+      "road_network": [
+        {
+          "road_id": "NYC_RD_001",
+          "road_type": "primary",
+          "condition": "paved",
+          "accessibility_score": 95
+        },
+        {
+          "road_id": "NYC_RD_002",
+          "road_type": "secondary",
+          "condition": "paved",
+          "accessibility_score": 87
+        },
+        {
+          "road_id": "NYC_RD_003",
+          "road_type": "tertiary",
+          "condition": "paved",
+          "accessibility_score": 75
+        }
+      ],
+      "buildings": [
+        {
+          "building_id": "NYC_BLD_001",
+          "building_type": "commercial",
+          "coordinates": {
+            "lat": 40.7129,
+            "lng": -74.0062
+          },
+          "rooftop_potential": "high"
+        },
+        {
+          "building_id": "NYC_BLD_002",
+          "building_type": "residential",
+          "coordinates": {
+            "lat": 40.7135,
+            "lng": -74.0058
+          },
+          "rooftop_potential": "medium"
+        },
+        {
+          "building_id": "NYC_BLD_003",
+          "building_type": "institutional",
+          "coordinates": {
+            "lat": 40.7125,
+            "lng": -74.007
+          },
+          "rooftop_potential": "medium"
+        }
+      ],
+      "coverage_gaps": [
+        {
+          "gap_id": "NYC_GAP_001",
+          "gap_area_km2": 0.02,
+          "gap_center": {
+            "lat": 40.714,
+            "lng": -74.008
+          },
+          "priority": "medium",
+          "reason": "Dense urban environment creating indoor coverage issues"
+        }
+      ],
+      "co_location_opportunities": [
+        {
+          "opportunity_id": "NYC_COL_001",
+          "site_type": "existing_tower",
+          "coordinates": {
+            "lat": 40.7152,
+            "lng": -74.0091
+          },
+          "cost_advantage": "Leverages existing tower infrastructure and backhaul",
+          "feasibility": "high"
+        },
+        {
+          "opportunity_id": "NYC_COL_002",
+          "site_type": "building_rooftop",
+          "coordinates": {
+            "lat": 40.7129,
+            "lng": -74.0062
+          },
+          "cost_advantage": "Utilizes sturdy commercial rooftop in central area",
+          "feasibility": "high"
+        }
+      ],
+      "summary": "Detected multiple telecom towers, high voltage power lines, well-developed road network, and a mix of commercial and residential buildings with strong rooftop potential at the specified coordinates (Manhattan, NYC). Co-location opportunities exist on both a main cellular tower and commercial rooftops. Minor coverage gaps may exist due to indoor penetration in dense structures."
+    },
+    "metadata": {
+      "agent_name": "Infrastructure Detection Agent",
+      "timestamp": "2024-06-15T17:10:00Z",
+      "detection_complete": true
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"telecom_towers\": [\n      {\n        \"tower_id\": \"NYC_TWR_001\",\n        \"tower_type\": \"cellular\",\n        \"coordinates\": {\"lat\": 40.7152, \"lng\": -74.0091},\n        \"estimated_height_meters\": 55,\n        \"co_location_potential\": \"high\",\n        \"distance_to_proposed_site_km\": 0.40\n      },\n      {\n        \"tower_id\": \"NYC_TWR_002\",\n        \"tower_type\": \"microwave\",\n        \"coordinates\": {\"lat\": 40.7105, \"lng\": -74.0048},\n        \"estimated_height_meters\": 35,\n        \"co_location_potential\": \"medium\",\n        \"distance_to_proposed_site_km\": 0.28\n      }\n    ],\n    \"power_lines\": [\n      {\n        \"line_id\": \"NYC_PWR_001\",\n        \"voltage_category\": \"high\",\n        \"line_path\": [\n          {\"lat\": 40.7137, \"lng\": -74.0083},\n          {\"lat\": 40.7148, \"lng\": -74.0050}\n        ],\n        \"proximity_to_sites\": [\n          {\"site_id\": \"NYC_TWR_001\", \"distance_km\": 0.15},\n          {\"site_id\": \"NYC_TWR_002\", \"distance_km\": 0.25}\n        ]\n      }\n    ],\n    \"road_network\": [\n      {\n        \"road_id\": \"NYC_RD_001\",\n        \"road_type\": \"primary\",\n        \"condition\": \"paved\",\n        \"accessibility_score\": 95\n      },\n      {\n        \"road_id\": \"NYC_RD_002\",\n        \"road_type\": \"secondary\",\n        \"condition\": \"paved\",\n        \"accessibility_score\": 87\n      },\n      {\n        \"road_id\": \"NYC_RD_003\",\n        \"road_type\": \"tertiary\",\n        \"condition\": \"paved\",\n        \"accessibility_score\": 75\n      }\n    ],\n    \"buildings\": [\n      {\n        \"building_id\": \"NYC_BLD_001\",\n        \"building_type\": \"commercial\",\n        \"coordinates\": {\"lat\": 40.7129, \"lng\": -74.0062},\n        \"rooftop_potential\": \"high\"\n      },\n      {\n        \"building_id\": \"NYC_BLD_002\",\n        \"building_type\": \"residential\",\n        \"coordinates\": {\"lat\": 40.7135, \"lng\": -74.0058},\n        \"rooftop_potential\": \"medium\"\n      },\n      {\n        \"building_id\": \"NYC_BLD_003\",\n        \"building_type\": \"institutional\",\n        \"coordinates\": {\"lat\": 40.7125, \"lng\": -74.0070},\n        \"rooftop_potential\": \"medium\"\n      }\n    ],\n    \"coverage_gaps\": [\n      {\n        \"gap_id\": \"NYC_GAP_001\",\n        \"gap_area_km2\": 0.02,\n        \"gap_center\": {\"lat\": 40.7140, \"lng\": -74.0080},\n        \"priority\": \"medium\",\n        \"reason\": \"Dense urban environment creating indoor coverage issues\"\n      }\n    ],\n    \"co_location_opportunities\": [\n      {\n        \"opportunity_id\": \"NYC_COL_001\",\n        \"site_type\": \"existing_tower\",\n        \"coordinates\": {\"lat\": 40.7152, \"lng\": -74.0091},\n        \"cost_advantage\": \"Leverages existing tower infrastructure and backhaul\",\n        \"feasibility\": \"high\"\n      },\n      {\n        \"opportunity_id\": \"NYC_COL_002\",\n        \"site_type\": \"building_rooftop\",\n        \"coordinates\": {\"lat\": 40.7129, \"lng\": -74.0062},\n        \"cost_advantage\": \"Utilizes sturdy commercial rooftop in central area\",\n        \"feasibility\": \"high\"\n      }\n    ],\n    \"summary\": \"Detected multiple telecom towers, high voltage power lines, well-developed road network, and a mix of commercial and residential buildings with strong rooftop potential at the specified coordinates (Manhattan, NYC). Co-location opportunities exist on both a main cellular tower and commercial rooftops. Minor coverage gaps may exist due to indoor penetration in dense structures.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Infrastructure Detection Agent\",\n    \"timestamp\": \"2024-06-15T17:10:00Z\",\n    \"detection_complete\": true\n  }\n}"
+}

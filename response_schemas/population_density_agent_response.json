@@ -1,0 +1,244 @@
+{
+  "agent_name": "Population Density Agent",
+  "agent_id": "6983b1998ffbdb2037fe9c59",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes settlement patterns and population concentration from satellite imagery",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "settlement_patterns": [
+        {
+          "zone_id": "string",
+          "zone_type": "string",
+          "population_density_level": "string",
+          "estimated_population": "number",
+          "area_km2": "number",
+          "coordinates": {
+            "lat": "number",
+            "lng": "number"
+          }
+        }
+      ],
+      "urban_rural_boundaries": [
+        {
+          "boundary_id": "string",
+          "boundary_type": "string",
+          "coordinates_path": [
+            {
+              "lat": "number",
+              "lng": "number"
+            }
+          ]
+        }
+      ],
+      "coverage_priority_zones": [
+        {
+          "zone_id": "string",
+          "priority_score": "number",
+          "reason": "string"
+        }
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "image_analyzed": "boolean"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "settlement_patterns": [
+        {
+          "zone_id": "Z001",
+          "zone_type": "urban",
+          "population_density_level": "high",
+          "estimated_population": 85000,
+          "area_km2": 12.5,
+          "coordinates": {
+            "lat": 40.7128,
+            "lng": -74.006
+          }
+        },
+        {
+          "zone_id": "Z002",
+          "zone_type": "suburban",
+          "population_density_level": "medium",
+          "estimated_population": 32000,
+          "area_km2": 20.8,
+          "coordinates": {
+            "lat": 40.7357,
+            "lng": -73.9867
+          }
+        },
+        {
+          "zone_id": "Z003",
+          "zone_type": "rural",
+          "population_density_level": "low",
+          "estimated_population": 4500,
+          "area_km2": 35.2,
+          "coordinates": {
+            "lat": 40.8007,
+            "lng": -74.2001
+          }
+        }
+      ],
+      "urban_rural_boundaries": [
+        {
+          "boundary_id": "B001",
+          "boundary_type": "urban_edge",
+          "coordinates_path": [
+            {
+              "lat": 40.72,
+              "lng": -74.01
+            },
+            {
+              "lat": 40.7225,
+              "lng": -74.0085
+            },
+            {
+              "lat": 40.7245,
+              "lng": -74.005
+            }
+          ]
+        },
+        {
+          "boundary_id": "B002",
+          "boundary_type": "suburban_transition",
+          "coordinates_path": [
+            {
+              "lat": 40.75,
+              "lng": -73.99
+            },
+            {
+              "lat": 40.753,
+              "lng": -73.988
+            },
+            {
+              "lat": 40.7555,
+              "lng": -73.985
+            }
+          ]
+        }
+      ],
+      "coverage_priority_zones": [
+        {
+          "zone_id": "Z001",
+          "priority_score": 95,
+          "reason": "High population density and urban core coverage needed"
+        },
+        {
+          "zone_id": "Z002",
+          "priority_score": 68,
+          "reason": "Medium density suburban area with moderate service need"
+        }
+      ],
+      "summary": "The analysis identified a dense urban zone (Z001) with very high population requiring urgent coverage, a medium-density suburban zone (Z002) of secondary priority, and a low-density rural zone (Z003) with minimal immediate coverage needs. Urban-rural boundaries have been delineated based on settlement transitions."
+    },
+    "metadata": {
+      "agent_name": "Population Density Agent",
+      "timestamp": "2024-06-13T12:00:00Z",
+      "image_analyzed": true
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-04T21:01:10.525568",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "settlement_patterns": [
+        {
+          "zone_id": "Z001",
+          "zone_type": "urban",
+          "population_density_level": "high",
+          "estimated_population": 85000,
+          "area_km2": 12.5,
+          "coordinates": {
+            "lat": 40.7128,
+            "lng": -74.006
+          }
+        },
+        {
+          "zone_id": "Z002",
+          "zone_type": "suburban",
+          "population_density_level": "medium",
+          "estimated_population": 32000,
+          "area_km2": 20.8,
+          "coordinates": {
+            "lat": 40.7357,
+            "lng": -73.9867
+          }
+        },
+        {
+          "zone_id": "Z003",
+          "zone_type": "rural",
+          "population_density_level": "low",
+          "estimated_population": 4500,
+          "area_km2": 35.2,
+          "coordinates": {
+            "lat": 40.8007,
+            "lng": -74.2001
+          }
+        }
+      ],
+      "urban_rural_boundaries": [
+        {
+          "boundary_id": "B001",
+          "boundary_type": "urban_edge",
+          "coordinates_path": [
+            {
+              "lat": 40.72,
+              "lng": -74.01
+            },
+            {
+              "lat": 40.7225,
+              "lng": -74.0085
+            },
+            {
+              "lat": 40.7245,
+              "lng": -74.005
+            }
+          ]
+        },
+        {
+          "boundary_id": "B002",
+          "boundary_type": "suburban_transition",
+          "coordinates_path": [
+            {
+              "lat": 40.75,
+              "lng": -73.99
+            },
+            {
+              "lat": 40.753,
+              "lng": -73.988
+            },
+            {
+              "lat": 40.7555,
+              "lng": -73.985
+            }
+          ]
+        }
+      ],
+      "coverage_priority_zones": [
+        {
+          "zone_id": "Z001",
+          "priority_score": 95,
+          "reason": "High population density and urban core coverage needed"
+        },
+        {
+          "zone_id": "Z002",
+          "priority_score": 68,
+          "reason": "Medium density suburban area with moderate service need"
+        }
+      ],
+      "summary": "The analysis identified a dense urban zone (Z001) with very high population requiring urgent coverage, a medium-density suburban zone (Z002) of secondary priority, and a low-density rural zone (Z003) with minimal immediate coverage needs. Urban-rural boundaries have been delineated based on settlement transitions."
+    },
+    "metadata": {
+      "agent_name": "Population Density Agent",
+      "timestamp": "2024-06-13T12:00:00Z",
+      "image_analyzed": true
+    }
+  }
+}

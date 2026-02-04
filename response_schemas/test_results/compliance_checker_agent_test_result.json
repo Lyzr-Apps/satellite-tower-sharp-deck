@@ -1,0 +1,132 @@
+{
+  "agent_name": "Compliance Checker Agent",
+  "agent_id": "6983b1f88ffbdb2037fe9c5f",
+  "test_message": "Check compliance requirements for tower placement at coordinates 40.7128\u00b0N, 74.0060\u00b0W. Verify zoning restrictions, protected areas, and permit requirements.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-02-04T20:59:51.842327",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "zoning_compliance": [
+        {
+          "location_id": "LOC-407128-740060",
+          "coordinates": {
+            "lat": 40.7128,
+            "lng": -74.006
+          },
+          "zoning_type": "commercial",
+          "tower_allowed": "conditional",
+          "restrictions": [
+            "Subject to city-specific telecommunications siting ordinances",
+            "Setback and aesthetic integration required",
+            "Community board consultation may apply"
+          ],
+          "compliance_status": "requires_variance"
+        }
+      ],
+      "protected_areas": [
+        {
+          "area_id": "PA-NP-001",
+          "area_type": "cultural_heritage",
+          "area_name": "Historic District (Lower Manhattan)",
+          "proximity_to_site_km": 0.8,
+          "impact_level": "medium",
+          "restrictions": [
+            "Visual impact assessment required",
+            "Potential restrictions on external modifications",
+            "Consultation with Landmarks Preservation Commission"
+          ]
+        }
+      ],
+      "aviation_corridors": [
+        {
+          "corridor_id": "AV-FP-NYCMAN",
+          "corridor_type": "flight_path",
+          "max_height_restriction_meters": 61,
+          "distance_from_site_km": 3.2,
+          "requires_faa_approval": true,
+          "approval_likelihood": "medium"
+        }
+      ],
+      "permit_requirements": [
+        {
+          "location_id": "LOC-407128-740060",
+          "required_permits": [
+            {
+              "permit_type": "Building Permit (Telecommunications)",
+              "issuing_authority": "NYC Department of Buildings",
+              "estimated_processing_time_days": 60,
+              "complexity": "complex",
+              "cost_estimate": "$10,000+"
+            },
+            {
+              "permit_type": "Environmental Review/Assessment",
+              "issuing_authority": "NYC Department of Environmental Protection",
+              "estimated_processing_time_days": 30,
+              "complexity": "moderate",
+              "cost_estimate": "$2,000\u2013$5,000"
+            },
+            {
+              "permit_type": "FAA Determination (Form 7460-1)",
+              "issuing_authority": "Federal Aviation Administration",
+              "estimated_processing_time_days": 45,
+              "complexity": "moderate",
+              "cost_estimate": "N/A (no fee)"
+            },
+            {
+              "permit_type": "Landmarks Approval",
+              "issuing_authority": "NYC Landmarks Preservation Commission",
+              "estimated_processing_time_days": 40,
+              "complexity": "moderate",
+              "cost_estimate": "$1,000\u2013$3,000"
+            }
+          ],
+          "total_permits_needed": 4,
+          "overall_approval_timeline_days": 90
+        }
+      ],
+      "environmental_impact": [
+        {
+          "location_id": "LOC-407128-740060",
+          "impact_assessment_required": true,
+          "environmental_concerns": [
+            "Visual impact within a historic district",
+            "Potential disturbance to sensitive urban habitats",
+            "Noise and traffic during construction"
+          ],
+          "mitigation_measures": [
+            "Design review for aesthetic compliance",
+            "Limitation on work hours",
+            "Community notification and engagement"
+          ]
+        }
+      ],
+      "compliance_summary": [
+        {
+          "location_id": "LOC-407128-740060",
+          "overall_compliance_rating": "conditional",
+          "blocking_issues": [
+            "FAA height restriction approval required",
+            "Cultural heritage (historic district) assessment and approval necessary",
+            "Variance or special permit may be required due to local zoning ordinances"
+          ],
+          "conditional_requirements": [
+            "Complete all environmental and visual impact assessments",
+            "Obtain approvals from NYC Landmarks Preservation Commission and Community Board",
+            "Strictly adhere to maximum structure height and setback requirements"
+          ],
+          "recommendation": "proceed_with_caution"
+        }
+      ],
+      "summary": "The proposed tower location at 40.7128\u00b0N, 74.0060\u00b0W is within a commercial zone but requires conditional approvals due to proximity to a historic district, aviation flight path restrictions, and complex local permitting. All major permits and environmental assessments are required, including FAA and historic landmark approvals."
+    },
+    "metadata": {
+      "agent_name": "Compliance Checker Agent",
+      "timestamp": "2024-06-14T12:30:55Z",
+      "compliance_check_complete": true
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"zoning_compliance\": [\n      {\n        \"location_id\": \"LOC-407128-740060\",\n        \"coordinates\": {\"lat\": 40.7128, \"lng\": -74.0060},\n        \"zoning_type\": \"commercial\",\n        \"tower_allowed\": \"conditional\",\n        \"restrictions\": [\n          \"Subject to city-specific telecommunications siting ordinances\",\n          \"Setback and aesthetic integration required\",\n          \"Community board consultation may apply\"\n        ],\n        \"compliance_status\": \"requires_variance\"\n      }\n    ],\n    \"protected_areas\": [\n      {\n        \"area_id\": \"PA-NP-001\",\n        \"area_type\": \"cultural_heritage\",\n        \"area_name\": \"Historic District (Lower Manhattan)\",\n        \"proximity_to_site_km\": 0.8,\n        \"impact_level\": \"medium\",\n        \"restrictions\": [\n          \"Visual impact assessment required\",\n          \"Potential restrictions on external modifications\",\n          \"Consultation with Landmarks Preservation Commission\"\n        ]\n      }\n    ],\n    \"aviation_corridors\": [\n      {\n        \"corridor_id\": \"AV-FP-NYCMAN\",\n        \"corridor_type\": \"flight_path\",\n        \"max_height_restriction_meters\": 61,\n        \"distance_from_site_km\": 3.2,\n        \"requires_faa_approval\": true,\n        \"approval_likelihood\": \"medium\"\n      }\n    ],\n    \"permit_requirements\": [\n      {\n        \"location_id\": \"LOC-407128-740060\",\n        \"required_permits\": [\n          {\n            \"permit_type\": \"Building Permit (Telecommunications)\",\n            \"issuing_authority\": \"NYC Department of Buildings\",\n            \"estimated_processing_time_days\": 60,\n            \"complexity\": \"complex\",\n            \"cost_estimate\": \"$10,000+\"\n          },\n          {\n            \"permit_type\": \"Environmental Review/Assessment\",\n            \"issuing_authority\": \"NYC Department of Environmental Protection\",\n            \"estimated_processing_time_days\": 30,\n            \"complexity\": \"moderate\",\n            \"cost_estimate\": \"$2,000\u2013$5,000\"\n          },\n          {\n            \"permit_type\": \"FAA Determination (Form 7460-1)\",\n            \"issuing_authority\": \"Federal Aviation Administration\",\n            \"estimated_processing_time_days\": 45,\n            \"complexity\": \"moderate\",\n            \"cost_estimate\": \"N/A (no fee)\"\n          },\n          {\n            \"permit_type\": \"Landmarks Approval\",\n            \"issuing_authority\": \"NYC Landmarks Preservation Commission\",\n            \"estimated_processing_time_days\": 40,\n            \"complexity\": \"moderate\",\n            \"cost_estimate\": \"$1,000\u2013$3,000\"\n          }\n        ],\n        \"total_permits_needed\": 4,\n        \"overall_approval_timeline_days\": 90\n      }\n    ],\n    \"environmental_impact\": [\n      {\n        \"location_id\": \"LOC-407128-740060\",\n        \"impact_assessment_required\": true,\n        \"environmental_concerns\": [\n          \"Visual impact within a historic district\",\n          \"Potential disturbance to sensitive urban habitats\",\n          \"Noise and traffic during construction\"\n        ],\n        \"mitigation_measures\": [\n          \"Design review for aesthetic compliance\",\n          \"Limitation on work hours\",\n          \"Community notification and engagement\"\n        ]\n      }\n    ],\n    \"compliance_summary\": [\n      {\n        \"location_id\": \"LOC-407128-740060\",\n        \"overall_compliance_rating\": \"conditional\",\n        \"blocking_issues\": [\n          \"FAA height restriction approval required\",\n          \"Cultural heritage (historic district) assessment and approval necessary\",\n          \"Variance or special permit may be required due to local zoning ordinances\"\n        ],\n        \"conditional_requirements\": [\n          \"Complete all environmental and visual impact assessments\",\n          \"Obtain approvals from NYC Landmarks Preservation Commission and Community Board\",\n          \"Strictly adhere to maximum structure height and setback requirements\"\n        ],\n        \"recommendation\": \"proceed_with_caution\"\n      }\n    ],\n    \"summary\": \"The proposed tower location at 40.7128\u00b0N, 74.0060\u00b0W is within a commercial zone but requires conditional approvals due to proximity to a historic district, aviation flight path restrictions, and complex local permitting. All major permits and environmental assessments are required, including FAA and historic landmark approvals.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Compliance Checker Agent\",\n    \"timestamp\": \"2024-06-14T12:30:55Z\",\n    \"compliance_check_complete\": true\n  }\n}"
+}

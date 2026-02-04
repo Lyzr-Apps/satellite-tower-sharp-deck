@@ -1,0 +1,59 @@
+{
+  "workflow_created": true,
+  "workflow_file": "workflow.json",
+  "agents_created": 6,
+  "agents": [
+    {
+      "name": "Population Density Agent",
+      "agent_id": "6983b1998ffbdb2037fe9c59",
+      "type": "sub-agent",
+      "status": "created",
+      "response_schema": "response_schemas/population_density_agent_response.json"
+    },
+    {
+      "name": "Terrain Analysis Agent",
+      "agent_id": "6983b1b6d5b1e001de06ca72",
+      "type": "sub-agent",
+      "status": "created",
+      "response_schema": "response_schemas/terrain_analysis_agent_response.json"
+    },
+    {
+      "name": "Infrastructure Detection Agent",
+      "agent_id": "6983b1d857b17b7643492702",
+      "type": "sub-agent",
+      "status": "created",
+      "response_schema": "response_schemas/infrastructure_detection_agent_response.json"
+    },
+    {
+      "name": "Compliance Checker Agent",
+      "agent_id": "6983b1f88ffbdb2037fe9c5f",
+      "type": "sub-agent",
+      "status": "created",
+      "response_schema": "response_schemas/compliance_checker_agent_response.json"
+    },
+    {
+      "name": "Cost-Benefit Analyst Agent",
+      "agent_id": "6983b218ffc06c45637e5a4c",
+      "type": "sub-agent",
+      "status": "created",
+      "response_schema": "response_schemas/cost_benefit_analyst_agent_response.json"
+    },
+    {
+      "name": "Geospatial Analysis Coordinator",
+      "agent_id": "6983b2419a8230dc119b4377",
+      "type": "manager",
+      "status": "created",
+      "response_schema": "response_schemas/geospatial_analysis_coordinator_response.json",
+      "managed_agents": [
+        "6983b1998ffbdb2037fe9c59",
+        "6983b1b6d5b1e001de06ca72",
+        "6983b1d857b17b7643492702",
+        "6983b1f88ffbdb2037fe9c5f",
+        "6983b218ffc06c45637e5a4c"
+      ]
+    }
+  ],
+  "manager_agent_id": "6983b2419a8230dc119b4377",
+  "created_at": "2026-02-04T00:00:00Z",
+  "status": "complete"
+}

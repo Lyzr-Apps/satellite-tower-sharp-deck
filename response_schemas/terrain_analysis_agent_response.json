@@ -1,0 +1,324 @@
+{
+  "agent_name": "Terrain Analysis Agent",
+  "agent_id": "6983b1b6d5b1e001de06ca72",
+  "agent_purpose": "analyzer",
+  "description": "Evaluates topography and terrain accessibility for tower construction",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "elevation_data": [
+        {
+          "location_id": "string",
+          "elevation_meters": "number",
+          "coordinates": {
+            "lat": "number",
+            "lng": "number"
+          },
+          "suitability_score": "number"
+        }
+      ],
+      "slope_analysis": [
+        {
+          "area_id": "string",
+          "average_slope_degrees": "number",
+          "slope_category": "string",
+          "construction_difficulty": "string"
+        }
+      ],
+      "land_cover_classification": [
+        {
+          "zone_id": "string",
+          "cover_type": "string",
+          "area_km2": "number",
+          "accessibility": "string"
+        }
+      ],
+      "accessibility_assessment": [
+        {
+          "location_id": "string",
+          "road_access": "string",
+          "distance_to_road_km": "number",
+          "terrain_obstacles": [
+            "string"
+          ],
+          "accessibility_score": "number"
+        }
+      ],
+      "construction_feasibility": [
+        {
+          "site_id": "string",
+          "feasibility_rating": "string",
+          "key_factors": [
+            "string"
+          ],
+          "estimated_site_prep_cost": "string"
+        }
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "analysis_complete": "boolean"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "elevation_data": [
+        {
+          "location_id": "loc_001",
+          "elevation_meters": 210,
+          "coordinates": {
+            "lat": 37.012,
+            "lng": -121.998
+          },
+          "suitability_score": 87
+        },
+        {
+          "location_id": "loc_002",
+          "elevation_meters": 145,
+          "coordinates": {
+            "lat": 37.018,
+            "lng": -121.989
+          },
+          "suitability_score": 65
+        },
+        {
+          "location_id": "loc_003",
+          "elevation_meters": 265,
+          "coordinates": {
+            "lat": 37.02,
+            "lng": -122.002
+          },
+          "suitability_score": 75
+        }
+      ],
+      "slope_analysis": [
+        {
+          "area_id": "area_01",
+          "average_slope_degrees": 7.5,
+          "slope_category": "gentle",
+          "construction_difficulty": "low"
+        },
+        {
+          "area_id": "area_02",
+          "average_slope_degrees": 18.2,
+          "slope_category": "moderate",
+          "construction_difficulty": "medium"
+        }
+      ],
+      "land_cover_classification": [
+        {
+          "zone_id": "zone_A",
+          "cover_type": "grassland",
+          "area_km2": 1.3,
+          "accessibility": "easy"
+        },
+        {
+          "zone_id": "zone_B",
+          "cover_type": "forest",
+          "area_km2": 0.8,
+          "accessibility": "moderate"
+        }
+      ],
+      "accessibility_assessment": [
+        {
+          "location_id": "loc_001",
+          "road_access": "nearby",
+          "distance_to_road_km": 0.8,
+          "terrain_obstacles": [
+            "shallow ditch"
+          ],
+          "accessibility_score": 85
+        },
+        {
+          "location_id": "loc_002",
+          "road_access": "direct",
+          "distance_to_road_km": 0.1,
+          "terrain_obstacles": [],
+          "accessibility_score": 92
+        },
+        {
+          "location_id": "loc_003",
+          "road_access": "remote",
+          "distance_to_road_km": 2.3,
+          "terrain_obstacles": [
+            "dense vegetation",
+            "small stream"
+          ],
+          "accessibility_score": 48
+        }
+      ],
+      "construction_feasibility": [
+        {
+          "site_id": "loc_001",
+          "feasibility_rating": "good",
+          "key_factors": [
+            "elevated position",
+            "low slope",
+            "nearby road"
+          ],
+          "estimated_site_prep_cost": "$18,000"
+        },
+        {
+          "site_id": "loc_002",
+          "feasibility_rating": "excellent",
+          "key_factors": [
+            "direct road access",
+            "gentle slope",
+            "minimal obstacles"
+          ],
+          "estimated_site_prep_cost": "$13,500"
+        },
+        {
+          "site_id": "loc_003",
+          "feasibility_rating": "fair",
+          "key_factors": [
+            "higher elevation",
+            "remote access",
+            "vegetation removal needed"
+          ],
+          "estimated_site_prep_cost": "$28,500"
+        }
+      ],
+      "summary": "The sample terrain features locations with gently sloped grassland and some forested patches. Sites 001 and 002 are highly suitable for construction, offering favorable elevation, manageable slopes, and good access, resulting in low estimated site preparation costs. Site 003, while highest in elevation, presents accessibility challenges and higher prep costs due to remote road access and denser vegetation. Overall, the area supports feasible tower construction, with Site 002 rated as optimal."
+    },
+    "metadata": {
+      "agent_name": "Terrain Analysis Agent",
+      "timestamp": "2024-06-15T13:45:27Z",
+      "analysis_complete": true
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-04T21:01:25.072942",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "elevation_data": [
+        {
+          "location_id": "loc_001",
+          "elevation_meters": 210,
+          "coordinates": {
+            "lat": 37.012,
+            "lng": -121.998
+          },
+          "suitability_score": 87
+        },
+        {
+          "location_id": "loc_002",
+          "elevation_meters": 145,
+          "coordinates": {
+            "lat": 37.018,
+            "lng": -121.989
+          },
+          "suitability_score": 65
+        },
+        {
+          "location_id": "loc_003",
+          "elevation_meters": 265,
+          "coordinates": {
+            "lat": 37.02,
+            "lng": -122.002
+          },
+          "suitability_score": 75
+        }
+      ],
+      "slope_analysis": [
+        {
+          "area_id": "area_01",
+          "average_slope_degrees": 7.5,
+          "slope_category": "gentle",
+          "construction_difficulty": "low"
+        },
+        {
+          "area_id": "area_02",
+          "average_slope_degrees": 18.2,
+          "slope_category": "moderate",
+          "construction_difficulty": "medium"
+        }
+      ],
+      "land_cover_classification": [
+        {
+          "zone_id": "zone_A",
+          "cover_type": "grassland",
+          "area_km2": 1.3,
+          "accessibility": "easy"
+        },
+        {
+          "zone_id": "zone_B",
+          "cover_type": "forest",
+          "area_km2": 0.8,
+          "accessibility": "moderate"
+        }
+      ],
+      "accessibility_assessment": [
+        {
+          "location_id": "loc_001",
+          "road_access": "nearby",
+          "distance_to_road_km": 0.8,
+          "terrain_obstacles": [
+            "shallow ditch"
+          ],
+          "accessibility_score": 85
+        },
+        {
+          "location_id": "loc_002",
+          "road_access": "direct",
+          "distance_to_road_km": 0.1,
+          "terrain_obstacles": [],
+          "accessibility_score": 92
+        },
+        {
+          "location_id": "loc_003",
+          "road_access": "remote",
+          "distance_to_road_km": 2.3,
+          "terrain_obstacles": [
+            "dense vegetation",
+            "small stream"
+          ],
+          "accessibility_score": 48
+        }
+      ],
+      "construction_feasibility": [
+        {
+          "site_id": "loc_001",
+          "feasibility_rating": "good",
+          "key_factors": [
+            "elevated position",
+            "low slope",
+            "nearby road"
+          ],
+          "estimated_site_prep_cost": "$18,000"
+        },
+        {
+          "site_id": "loc_002",
+          "feasibility_rating": "excellent",
+          "key_factors": [
+            "direct road access",
+            "gentle slope",
+            "minimal obstacles"
+          ],
+          "estimated_site_prep_cost": "$13,500"
+        },
+        {
+          "site_id": "loc_003",
+          "feasibility_rating": "fair",
+          "key_factors": [
+            "higher elevation",
+            "remote access",
+            "vegetation removal needed"
+          ],
+          "estimated_site_prep_cost": "$28,500"
+        }
+      ],
+      "summary": "The sample terrain features locations with gently sloped grassland and some forested patches. Sites 001 and 002 are highly suitable for construction, offering favorable elevation, manageable slopes, and good access, resulting in low estimated site preparation costs. Site 003, while highest in elevation, presents accessibility challenges and higher prep costs due to remote road access and denser vegetation. Overall, the area supports feasible tower construction, with Site 002 rated as optimal."
+    },
+    "metadata": {
+      "agent_name": "Terrain Analysis Agent",
+      "timestamp": "2024-06-15T13:45:27Z",
+      "analysis_complete": true
+    }
+  }
+}

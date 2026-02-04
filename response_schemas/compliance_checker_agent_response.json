@@ -1,0 +1,72 @@
+{
+  "agent_name": "Compliance Checker Agent",
+  "agent_id": "6983b1f88ffbdb2037fe9c5f",
+  "agent_purpose": "analyzer",
+  "description": "Checks regulatory compliance for tower placement locations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "zoning_compliance": [
+        "any"
+      ],
+      "protected_areas": [
+        "any"
+      ],
+      "aviation_corridors": [
+        "any"
+      ],
+      "permit_requirements": [
+        "any"
+      ],
+      "environmental_impact": [
+        "any"
+      ],
+      "compliance_summary": [
+        "any"
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "compliance_check_complete": "boolean"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "zoning_compliance": [],
+      "protected_areas": [],
+      "aviation_corridors": [],
+      "permit_requirements": [],
+      "environmental_impact": [],
+      "compliance_summary": [],
+      "summary": "No location data or coordinates provided. Please submit specific site details for compliance analysis."
+    },
+    "metadata": {
+      "agent_name": "Compliance Checker Agent",
+      "timestamp": "2024-06-13T06:07:03Z",
+      "compliance_check_complete": false
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-04T21:01:39.499105",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "zoning_compliance": [],
+      "protected_areas": [],
+      "aviation_corridors": [],
+      "permit_requirements": [],
+      "environmental_impact": [],
+      "compliance_summary": [],
+      "summary": "No location data or coordinates provided. Please submit specific site details for compliance analysis."
+    },
+    "metadata": {
+      "agent_name": "Compliance Checker Agent",
+      "timestamp": "2024-06-13T06:07:03Z",
+      "compliance_check_complete": false
+    }
+  }
+}

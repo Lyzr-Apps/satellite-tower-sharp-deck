@@ -1,0 +1,352 @@
+{
+  "agent_name": "Infrastructure Detection Agent",
+  "agent_id": "6983b1d857b17b7643492702",
+  "agent_purpose": "analyzer",
+  "description": "Identifies existing telecom infrastructure and co-location opportunities",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "telecom_towers": [
+        {
+          "tower_id": "string",
+          "tower_type": "string",
+          "coordinates": {
+            "lat": "number",
+            "lng": "number"
+          },
+          "estimated_height_meters": "number",
+          "co_location_potential": "string",
+          "distance_to_proposed_site_km": "number"
+        }
+      ],
+      "power_lines": [
+        {
+          "line_id": "string",
+          "voltage_category": "string",
+          "line_path": [
+            {
+              "lat": "number",
+              "lng": "number"
+            }
+          ],
+          "proximity_to_sites": [
+            {
+              "site_id": "string",
+              "distance_km": "number"
+            }
+          ]
+        }
+      ],
+      "road_network": [
+        {
+          "road_id": "string",
+          "road_type": "string",
+          "condition": "string",
+          "accessibility_score": "number"
+        }
+      ],
+      "buildings": [
+        {
+          "building_id": "string",
+          "building_type": "string",
+          "coordinates": {
+            "lat": "number",
+            "lng": "number"
+          },
+          "rooftop_potential": "string"
+        }
+      ],
+      "coverage_gaps": [
+        {
+          "gap_id": "string",
+          "gap_area_km2": "number",
+          "gap_center": {
+            "lat": "number",
+            "lng": "number"
+          },
+          "priority": "string",
+          "reason": "string"
+        }
+      ],
+      "co_location_opportunities": [
+        {
+          "opportunity_id": "string",
+          "site_type": "string",
+          "coordinates": {
+            "lat": "number",
+            "lng": "number"
+          },
+          "cost_advantage": "string",
+          "feasibility": "string"
+        }
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "detection_complete": "boolean"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "telecom_towers": [
+        {
+          "tower_id": "TW-001",
+          "tower_type": "cellular",
+          "coordinates": {
+            "lat": 37.7749,
+            "lng": -122.4194
+          },
+          "estimated_height_meters": 45,
+          "co_location_potential": "high",
+          "distance_to_proposed_site_km": 1.2
+        },
+        {
+          "tower_id": "TW-002",
+          "tower_type": "microwave",
+          "coordinates": {
+            "lat": 37.779,
+            "lng": -122.41
+          },
+          "estimated_height_meters": 35,
+          "co_location_potential": "medium",
+          "distance_to_proposed_site_km": 2.4
+        }
+      ],
+      "power_lines": [
+        {
+          "line_id": "PL-001",
+          "voltage_category": "high",
+          "line_path": [
+            {
+              "lat": 37.774,
+              "lng": -122.418
+            },
+            {
+              "lat": 37.784,
+              "lng": -122.42
+            }
+          ],
+          "proximity_to_sites": [
+            {
+              "site_id": "TW-001",
+              "distance_km": 0.5
+            },
+            {
+              "site_id": "TW-002",
+              "distance_km": 1.0
+            }
+          ]
+        }
+      ],
+      "road_network": [
+        {
+          "road_id": "RD-001",
+          "road_type": "primary",
+          "condition": "paved",
+          "accessibility_score": 92
+        },
+        {
+          "road_id": "RD-002",
+          "road_type": "secondary",
+          "condition": "paved",
+          "accessibility_score": 84
+        }
+      ],
+      "buildings": [
+        {
+          "building_id": "BLD-001",
+          "building_type": "commercial",
+          "coordinates": {
+            "lat": 37.775,
+            "lng": -122.42
+          },
+          "rooftop_potential": "high"
+        },
+        {
+          "building_id": "BLD-002",
+          "building_type": "residential",
+          "coordinates": {
+            "lat": 37.772,
+            "lng": -122.418
+          },
+          "rooftop_potential": "medium"
+        }
+      ],
+      "coverage_gaps": [
+        {
+          "gap_id": "CG-001",
+          "gap_area_km2": 0.7,
+          "gap_center": {
+            "lat": 37.7765,
+            "lng": -122.416
+          },
+          "priority": "high",
+          "reason": "No existing tower or rooftop options within 1 km radius"
+        }
+      ],
+      "co_location_opportunities": [
+        {
+          "opportunity_id": "CO-001",
+          "site_type": "existing_tower",
+          "coordinates": {
+            "lat": 37.7749,
+            "lng": -122.4194
+          },
+          "cost_advantage": "Utilizes existing structure; minimal new build required",
+          "feasibility": "high"
+        },
+        {
+          "opportunity_id": "CO-002",
+          "site_type": "building_rooftop",
+          "coordinates": {
+            "lat": 37.775,
+            "lng": -122.42
+          },
+          "cost_advantage": "Strong rooftop structure, high proximity to commercial activity",
+          "feasibility": "high"
+        }
+      ],
+      "summary": "Detected two telecom towers with significant co-location potential, one high-voltage power line with good proximity, and strong road access. Identified both commercial and residential buildings with rooftop deployment potential. Coverage gap exists in a high-priority central zone with no infrastructure within 1 km radius. Two immediate co-location opportunities (tower and rooftop) are available to address coverage and cost concerns."
+    },
+    "metadata": {
+      "agent_name": "Infrastructure Detection Agent",
+      "timestamp": "2024-06-16T12:00:00Z",
+      "detection_complete": true
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-04T21:01:37.135575",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "telecom_towers": [
+        {
+          "tower_id": "TW-001",
+          "tower_type": "cellular",
+          "coordinates": {
+            "lat": 37.7749,
+            "lng": -122.4194
+          },
+          "estimated_height_meters": 45,
+          "co_location_potential": "high",
+          "distance_to_proposed_site_km": 1.2
+        },
+        {
+          "tower_id": "TW-002",
+          "tower_type": "microwave",
+          "coordinates": {
+            "lat": 37.779,
+            "lng": -122.41
+          },
+          "estimated_height_meters": 35,
+          "co_location_potential": "medium",
+          "distance_to_proposed_site_km": 2.4
+        }
+      ],
+      "power_lines": [
+        {
+          "line_id": "PL-001",
+          "voltage_category": "high",
+          "line_path": [
+            {
+              "lat": 37.774,
+              "lng": -122.418
+            },
+            {
+              "lat": 37.784,
+              "lng": -122.42
+            }
+          ],
+          "proximity_to_sites": [
+            {
+              "site_id": "TW-001",
+              "distance_km": 0.5
+            },
+            {
+              "site_id": "TW-002",
+              "distance_km": 1.0
+            }
+          ]
+        }
+      ],
+      "road_network": [
+        {
+          "road_id": "RD-001",
+          "road_type": "primary",
+          "condition": "paved",
+          "accessibility_score": 92
+        },
+        {
+          "road_id": "RD-002",
+          "road_type": "secondary",
+          "condition": "paved",
+          "accessibility_score": 84
+        }
+      ],
+      "buildings": [
+        {
+          "building_id": "BLD-001",
+          "building_type": "commercial",
+          "coordinates": {
+            "lat": 37.775,
+            "lng": -122.42
+          },
+          "rooftop_potential": "high"
+        },
+        {
+          "building_id": "BLD-002",
+          "building_type": "residential",
+          "coordinates": {
+            "lat": 37.772,
+            "lng": -122.418
+          },
+          "rooftop_potential": "medium"
+        }
+      ],
+      "coverage_gaps": [
+        {
+          "gap_id": "CG-001",
+          "gap_area_km2": 0.7,
+          "gap_center": {
+            "lat": 37.7765,
+            "lng": -122.416
+          },
+          "priority": "high",
+          "reason": "No existing tower or rooftop options within 1 km radius"
+        }
+      ],
+      "co_location_opportunities": [
+        {
+          "opportunity_id": "CO-001",
+          "site_type": "existing_tower",
+          "coordinates": {
+            "lat": 37.7749,
+            "lng": -122.4194
+          },
+          "cost_advantage": "Utilizes existing structure; minimal new build required",
+          "feasibility": "high"
+        },
+        {
+          "opportunity_id": "CO-002",
+          "site_type": "building_rooftop",
+          "coordinates": {
+            "lat": 37.775,
+            "lng": -122.42
+          },
+          "cost_advantage": "Strong rooftop structure, high proximity to commercial activity",
+          "feasibility": "high"
+        }
+      ],
+      "summary": "Detected two telecom towers with significant co-location potential, one high-voltage power line with good proximity, and strong road access. Identified both commercial and residential buildings with rooftop deployment potential. Coverage gap exists in a high-priority central zone with no infrastructure within 1 km radius. Two immediate co-location opportunities (tower and rooftop) are available to address coverage and cost concerns."
+    },
+    "metadata": {
+      "agent_name": "Infrastructure Detection Agent",
+      "timestamp": "2024-06-16T12:00:00Z",
+      "detection_complete": true
+    }
+  }
+}
